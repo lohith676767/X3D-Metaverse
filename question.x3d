@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interchange" version="3.3">
+  <Scene>
+    <Background skyColor="1 1 1" />
+    <Transform scale="-1 1 1">
+      <Shape>
+        <Sphere radius="100" solid="false" />
+        <Appearance>
+          <ImageTexture DEF="SkyTex" url='"troodos_pond_footbridge.jpg"' />
+        </Appearance>
+      </Shape>
+    </Transform>
+
+
+    <TimeSensor DEF = "Clock" cycleInterval = "4" loop = "true"/>
+    <PositionInterpolator DEF = "Move"
+      key = "0 0.5 1"
+      keyValue = "-1 0 0   0 0 0   1 0 0"/>
+
+    <Shape>
+       <Appearance>
+       <Material diffuseColor = " 1 1 1 "/>
+       <ImageTexture url = "img.jpg"/>
+       </Appearance>
+       <Sphere />
+    </Shape>
+    <Transform translation = "0 2 0" scale = "0.5 0.5 0.5">
+     <Shape>
+       <Appearance>
+       <Material emissiveColor = " 100 100 100 "/>
+       
+       </Appearance>
+       <Sphere />
+     </Shape>
+    </Transform>
+    <Transform translation = "-4 0 0 ">
+    <Shape>
+       <Appearance>
+       <Material diffuseColor = " 1 1 1 "/>
+       <ImageTexture url = "concrete.jpg"/>
+       </Appearance>
+       <Box />
+    </Shape>
+    </Transform>
+
+    <Transform translation = "4 0 0 ">
+    <Shape>
+       <Appearance>
+       <Material diffuseColor = " 1 1 1 "/>
+       <ImageTexture url = "images.jfif"/>
+       </Appearance>
+       <Cone />
+    </Shape>
+    </Transform>
+
+    
+  </Scene>
+</X3D>

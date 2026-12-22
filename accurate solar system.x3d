@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Immersive" version="3.3">
+  <head>
+    <component name="Geometry2D" level="2" />
+  </head>
+  <Scene>
+    <Background skyColor="0.01 0.01 0.03" />
+    <NavigationInfo headlight="false" speed="30" />
+
+    <!-- Switchable Viewpoints (Page Up / Page Down or right-click in X_ITE) -->
+    <Viewpoint description="Full Solar System" position="0 220 430" orientation="1 0 0 -0.47" />
+    <Viewpoint description="Inner Solar System (Mercury to Mars)" position="0 55 115" orientation="1 0 0 -0.44" />
+    <Viewpoint description="Top-Down (See Off-Center Ellipses)" position="0 720 0" orientation="1 0 0 -1.5708" />
+    <Viewpoint description="Side Profile (See 3D Orbital Tilts)" position="0 15 380" orientation="1 0 0 -0.04" />
+
+    <!-- Sun-centered light -->
+    <PointLight location="0 0 0" intensity="1.3" ambientIntensity="0.55" radius="1000" attenuation="1 0 0" />
+
+    <!-- Shared orbit guide line material -->
+    <Shape>
+      <Appearance DEF="OrbitLineMat">
+        <Material emissiveColor="0.28 0.32 0.45" />
+      </Appearance>
+    </Shape>
+
+    <!-- ==================== SUN ==================== -->
+    <Shape DEF="Sun">
+      <Appearance>
+        <Material emissiveColor="1.0 0.92 0.72" />
+        <ImageTexture url='"sun.jpg"' />
+      </Appearance>
+      <Sphere radius="11.5" />
+    </Shape>
+
+    <!-- ==================== 1. MERCURY (e=0.2056, tilt=7.00 deg) ==================== -->
+    <Transform rotation="0 1 0 1.34">
+      <Transform rotation="1 0 0 0.1222">
+        <!-- Elliptical guide ring (Sun at focus: shifted by -c = -6.40) -->
+        <Transform translation="-6.40 0 0" scale="31.11 1 30.44">
+          <Transform rotation="1 0 0 1.5708">
+            <Shape><Appearance USE="OrbitLineMat" /><Circle2D radius="1" /></Shape>
+          </Transform>
+        </Transform>
+        <Transform DEF="PlanetMercury" translation="24.71 0 0">
+          <Shape>
+            <Appearance><Material diffuseColor="0.72 0.68 0.62" emissiveColor="0.22 0.20 0.18" /></Appearance>
+            <Sphere radius="0.31" />
+          </Shape>
+        </Transform>
+      </Transform>
+    </Transform>
+
+    <!-- ==================== 2. VENUS (e=0.0068, tilt=3.39 deg) ==================== -->
+    <Transform rotation="0 1 0 2.30">
+      <Transform rotation="1 0 0 0.0592">
+        <Transform translation="-0.29 0 0" scale="42.52 1 42.52">
+          <Transform rotation="1 0 0 1.5708">
+            <Shape><Appearance USE="OrbitLineMat" /><Circle2D radius="1" /></Shape>
+          </Transform>
+        </Transform>
+        <Transform DEF="PlanetVenus" translation="42.23 0 0">
+          <Shape>
+            <Appearance><Material diffuseColor="0.94 0.80 0.54" emissiveColor="0.28 0.23 0.14" /></Appearance>
+            <Sphere radius="0.76" />
+          </Shape>
+        </Transform>
+      </Transform>
+    </Transform>
+
+    <!-- ==================== 3. EARTH (e=0.0167, tilt=0.00 deg) ==================== -->
+    <Transform rotation="0 1 0 1.80">
+      <Transform translation="-0.84 0 0" scale="50.00 1 49.99">
+        <Transform rotation="1 0 0 1.5708">
+          <Shape><Appearance USE="OrbitLineMat" /><Circle2D radius="1" /></Shape>
+        </Transform>
+      </Transform>
+      <Transform DEF="PlanetEarth" translation="49.16 0 0">
+        <Shape>
+          <Appearance>
+            <Material diffuseColor="1 1 1" emissiveColor="0.16 0.24 0.36" />
+            <ImageTexture url='"img.jpg"' />
+          </Appearance>
+          <Sphere radius="0.80" />
+        </Shape>
+      </Transform>
+    </Transform>
+
+    <!-- ==================== 4. MARS (e=0.0934, tilt=1.85 deg) ==================== -->
+    <Transform rotation="0 1 0 5.86">
+      <Transform rotation="1 0 0 0.0323">
+        <Transform translation="-5.76 0 0" scale="61.72 1 61.45">
+          <Transform rotation="1 0 0 1.5708">
+            <Shape><Appearance USE="OrbitLineMat" /><Circle2D radius="1" /></Shape>
+          </Transform>
+        </Transform>
+        <Transform DEF="PlanetMars" translation="55.96 0 0">
+          <Shape>
+            <Appearance><Material diffuseColor="0.88 0.36 0.20" emissiveColor="0.28 0.10 0.05" /></Appearance>
+            <Sphere radius="0.43" />
+          </Shape>
+        </Transform>
+      </Transform>
+    </Transform>
+
+    <!-- ==================== 5. JUPITER (e=0.0489, tilt=1.30 deg) ==================== -->
+    <Transform rotation="0 1 0 0.26">
+      <Transform rotation="1 0 0 0.0227">
+        <Transform translation="-5.58 0 0" scale="114.07 1 113.93">
+          <Transform rotation="1 0 0 1.5708">
+            <Shape><Appearance USE="OrbitLineMat" /><Circle2D radius="1" /></Shape>
+          </Transform>
+        </Transform>
+        <Transform DEF="PlanetJupiter" translation="108.49 0 0">
+          <Shape>
+            <Appearance><Material diffuseColor="0.85 0.68 0.50" emissiveColor="0.22 0.16 0.11" /></Appearance>
+            <Sphere radius="8.78" />
+          </Shape>
+        </Transform>
+      </Transform>
+    </Transform>
+
+    <!-- ==================== 6. SATURN (e=0.0565, tilt=2.49 deg) ==================== -->
+    <Transform rotation="0 1 0 1.61">
+      <Transform rotation="1 0 0 0.0435">
+        <Transform translation="-8.75 0 0" scale="154.78 1 154.53">
+          <Transform rotation="1 0 0 1.5708">
+            <Shape><Appearance USE="OrbitLineMat" /><Circle2D radius="1" /></Shape>
+          </Transform>
+        </Transform>
+        <Transform DEF="PlanetSaturn" translation="146.03 0 0">
+          <!-- Saturn's 26.7 deg axial tilt -->
+          <Transform rotation="0 0 1 0.466">
+            <Shape>
+              <Appearance><Material diffuseColor="0.90 0.80 0.58" emissiveColor="0.22 0.19 0.12" /></Appearance>
+              <Sphere radius="7.31" />
+            </Shape>
+            <Transform rotation="1 0 0 1.5708">
+              <Shape>
+                <Appearance>
+                  <Material diffuseColor="0.82 0.74 0.56" emissiveColor="0.18 0.16 0.11" transparency="0.22" />
+                </Appearance>
+                <Disk2D innerRadius="9.10" outerRadius="16.60" solid="false" />
+              </Shape>
+            </Transform>
+          </Transform>
+        </Transform>
+      </Transform>
+    </Transform>
+
+    <!-- ==================== 7. URANUS (e=0.0457, tilt=0.77 deg) ==================== -->
+    <Transform rotation="0 1 0 2.98">
+      <Transform rotation="1 0 0 0.0134">
+        <Transform translation="-10.01 0 0" scale="219.10 1 218.87">
+          <Transform rotation="1 0 0 1.5708">
+            <Shape><Appearance USE="OrbitLineMat" /><Circle2D radius="1" /></Shape>
+          </Transform>
+        </Transform>
+        <Transform DEF="PlanetUranus" translation="209.09 0 0">
+          <Shape>
+            <Appearance><Material diffuseColor="0.60 0.88 0.94" emissiveColor="0.16 0.25 0.28" /></Appearance>
+            <Sphere radius="3.18" />
+          </Shape>
+        </Transform>
+      </Transform>
+    </Transform>
+
+    <!-- ==================== 8. NEPTUNE (e=0.0113, tilt=1.77 deg) ==================== -->
+    <Transform rotation="0 1 0 0.79">
+      <Transform rotation="1 0 0 0.0309">
+        <Transform translation="-3.10 0 0" scale="274.08 1 274.06">
+          <Transform rotation="1 0 0 1.5708">
+            <Shape><Appearance USE="OrbitLineMat" /><Circle2D radius="1" /></Shape>
+          </Transform>
+        </Transform>
+        <Transform DEF="PlanetNeptune" translation="270.98 0 0">
+          <Shape>
+            <Appearance><Material diffuseColor="0.26 0.48 0.96" emissiveColor="0.08 0.16 0.34" /></Appearance>
+            <Sphere radius="3.09" />
+          </Shape>
+        </Transform>
+      </Transform>
+    </Transform>
+
+    <!-- ==================== KEPLERIAN ELLIPTICAL ANIMATIONS ==================== -->
+
+    <!-- Mercury (2.41 s) -->
+    <TimeSensor DEF="ClockMercury" cycleInterval="2.41" loop="true" />
+    <PositionInterpolator DEF="OrbitMercury"
+      key="0 0.0332 0.0669 0.1019 0.1384 0.1767 0.2173 0.2601 0.3050 0.3519 0.4003 0.4498 0.5 0.5502 0.5997 0.6481 0.6950 0.7399 0.7827 0.8233 0.8616 0.8981 0.9331 0.9668 1"
+      keyValue="24.71 0 0  23.65 0 -7.88  20.54 0 -15.22  15.60 0 -21.52  9.16 0 -26.36  1.65 0 -29.40  -6.40 0 -30.44  -14.45 0 -29.40  -21.96 0 -26.36  -28.40 0 -21.52  -33.34 0 -15.22  -36.45 0 -7.88  -37.51 0 0  -36.45 0 7.88  -33.34 0 15.22  -28.40 0 21.52  -21.96 0 26.36  -14.45 0 29.40  -6.40 0 30.44  1.65 0 29.40  9.16 0 26.36  15.60 0 21.52  20.54 0 15.22  23.65 0 7.88  24.71 0 0" />
+    <ROUTE fromNode="ClockMercury" fromField="fraction_changed" toNode="OrbitMercury" toField="set_fraction" />
+    <ROUTE fromNode="OrbitMercury" fromField="value_changed" toNode="PlanetMercury" toField="translation" />
+
+    <!-- Venus (6.15 s) -->
+    <TimeSensor DEF="ClockVenus" cycleInterval="6.15" loop="true" />
+    <PositionInterpolator DEF="OrbitVenus"
+      key="0 0.0414 0.0828 0.1242 0.1658 0.2073 0.2489 0.2907 0.3324 0.3742 0.4162 0.4580 0.5 0.5420 0.5838 0.6258 0.6676 0.7093 0.7511 0.7927 0.8342 0.8758 0.9172 0.9586 1"
+      keyValue="42.23 0 0  40.78 0 -11.01  36.53 0 -21.26  29.78 0 -30.07  20.97 0 -36.82  10.72 0 -41.07  -0.29 0 -42.52  -11.30 0 -41.07  -21.55 0 -36.82  -30.36 0 -30.07  -37.11 0 -21.26  -41.36 0 -11.01  -42.81 0 0  -41.36 0 11.01  -37.11 0 21.26  -30.36 0 30.07  -21.55 0 36.82  -11.30 0 41.07  -0.29 0 42.52  10.72 0 41.07  20.97 0 36.82  29.78 0 30.07  36.53 0 21.26  40.78 0 11.01  42.23 0 0" />
+    <ROUTE fromNode="ClockVenus" fromField="fraction_changed" toNode="OrbitVenus" toField="set_fraction" />
+    <ROUTE fromNode="OrbitVenus" fromField="value_changed" toNode="PlanetVenus" toField="translation" />
+
+    <!-- Earth (10.00 s) -->
+    <TimeSensor DEF="ClockEarth" cycleInterval="10.00" loop="true" />
+    <PositionInterpolator DEF="OrbitEarth"
+      key="0 0.0410 0.0820 0.1231 0.1644 0.2057 0.2473 0.2891 0.3310 0.3731 0.4154 0.4576 0.5 0.5424 0.5846 0.6269 0.6690 0.7109 0.7527 0.7943 0.8356 0.8769 0.9180 0.9590 1"
+      keyValue="49.16 0 0  47.46 0 -12.94  42.46 0 -25.00  34.52 0 -35.35  24.16 0 -43.29  12.10 0 -48.29  -0.84 0 -49.99  -13.78 0 -48.29  -25.84 0 -43.29  -36.20 0 -35.35  -44.14 0 -25.00  -49.14 0 -12.94  -50.84 0 0  -49.14 0 12.94  -44.14 0 25.00  -36.20 0 35.35  -25.84 0 43.29  -13.78 0 48.29  -0.84 0 49.99  12.10 0 48.29  24.16 0 43.29  34.52 0 35.35  42.46 0 25.00  47.46 0 12.94  49.16 0 0" />
+    <ROUTE fromNode="ClockEarth" fromField="fraction_changed" toNode="OrbitEarth" toField="set_fraction" />
+    <ROUTE fromNode="OrbitEarth" fromField="value_changed" toNode="PlanetEarth" toField="translation" />
+
+    <!-- Mars (18.81 s) -->
+    <TimeSensor DEF="ClockMars" cycleInterval="18.81" loop="true" />
+    <PositionInterpolator DEF="OrbitMars"
+      key="0 0.0378 0.0759 0.1145 0.1538 0.1939 0.2351 0.2773 0.3204 0.3645 0.4093 0.4544 0.5 0.5456 0.5907 0.6355 0.6796 0.7227 0.7649 0.8061 0.8462 0.8855 0.9241 0.9622 1"
+      keyValue="55.96 0 0  53.86 0 -15.90  47.69 0 -30.73  37.88 0 -43.45  25.10 0 -53.22  10.21 0 -59.36  -5.76 0 -61.45  -21.73 0 -59.36  -36.62 0 -53.22  -49.40 0 -43.45  -59.21 0 -30.73  -65.38 0 -15.90  -67.48 0 0  -65.38 0 15.90  -59.21 0 30.73  -49.40 0 43.45  -36.62 0 53.22  -21.73 0 59.36  -5.76 0 61.45  10.21 0 59.36  25.10 0 53.22  37.88 0 43.45  47.69 0 30.73  53.86 0 15.90  55.96 0 0" />
+    <ROUTE fromNode="ClockMars" fromField="fraction_changed" toNode="OrbitMars" toField="set_fraction" />
+    <ROUTE fromNode="OrbitMars" fromField="value_changed" toNode="PlanetMars" toField="translation" />
+
+    <!-- Jupiter (118.62 s) -->
+    <TimeSensor DEF="ClockJupiter" cycleInterval="118.62" loop="true" />
+    <PositionInterpolator DEF="OrbitJupiter"
+      key="0 0.0397 0.0794 0.1195 0.1600 0.2008 0.2422 0.2842 0.3266 0.3695 0.4128 0.4563 0.5 0.5437 0.5872 0.6305 0.6734 0.7158 0.7578 0.7992 0.8400 0.8805 0.9206 0.9603 1"
+      keyValue="108.49 0 0  104.60 0 -29.49  93.21 0 -56.97  75.08 0 -80.56  51.46 0 -98.67  23.94 0 -110.05  -5.58 0 -113.93  -35.10 0 -110.05  -62.62 0 -98.67  -86.24 0 -80.56  -104.37 0 -56.97  -115.76 0 -29.49  -119.65 0 0  -115.76 0 29.49  -104.37 0 56.97  -86.24 0 80.56  -62.62 0 98.67  -35.10 0 110.05  -5.58 0 113.93  23.94 0 110.05  51.46 0 98.67  75.08 0 80.56  93.21 0 56.97  104.60 0 29.49  108.49 0 0" />
+    <ROUTE fromNode="ClockJupiter" fromField="fraction_changed" toNode="OrbitJupiter" toField="set_fraction" />
+    <ROUTE fromNode="OrbitJupiter" fromField="value_changed" toNode="PlanetJupiter" toField="translation" />
+
+    <!-- Saturn (294.57 s) -->
+    <TimeSensor DEF="ClockSaturn" cycleInterval="294.57" loop="true" />
+    <PositionInterpolator DEF="OrbitSaturn"
+      key="0 0.0394 0.0788 0.1186 0.1589 0.1996 0.2410 0.2830 0.3255 0.3686 0.4122 0.4560 0.5 0.5440 0.5878 0.6314 0.6745 0.7170 0.7590 0.8004 0.8411 0.8814 0.9212 0.9606 1"
+      keyValue="146.03 0 0  140.76 0 -40.00  125.29 0 -77.27  100.70 0 -109.27  68.64 0 -133.83  31.31 0 -149.27  -8.75 0 -154.53  -48.81 0 -149.27  -86.14 0 -133.83  -118.20 0 -109.27  -142.79 0 -77.27  -158.26 0 -40.00  -163.53 0 0  -158.26 0 40.00  -142.79 0 77.27  -118.20 0 109.27  -86.14 0 133.83  -48.81 0 149.27  -8.75 0 154.53  31.31 0 149.27  68.64 0 133.83  100.70 0 109.27  125.29 0 77.27  140.76 0 40.00  146.03 0 0" />
+    <ROUTE fromNode="ClockSaturn" fromField="fraction_changed" toNode="OrbitSaturn" toField="set_fraction" />
+    <ROUTE fromNode="OrbitSaturn" fromField="value_changed" toNode="PlanetSaturn" toField="translation" />
+
+    <!-- Uranus (840.20 s) -->
+    <TimeSensor DEF="ClockUranus" cycleInterval="840.20" loop="true" />
+    <PositionInterpolator DEF="OrbitUranus"
+      key="0 0.0398 0.0797 0.1199 0.1604 0.2013 0.2427 0.2847 0.3270 0.3699 0.4131 0.4564 0.5 0.5436 0.5869 0.6301 0.6730 0.7153 0.7573 0.7987 0.8396 0.8801 0.9203 0.9602 1"
+      keyValue="209.09 0 0  201.63 0 -56.65  179.74 0 -109.44  144.92 0 -154.76  99.54 0 -189.55  46.70 0 -211.41  -10.01 0 -218.87  -66.72 0 -211.41  -119.56 0 -189.55  -164.94 0 -154.76  -199.76 0 -109.44  -221.65 0 -56.65  -229.11 0 0  -221.65 0 56.65  -199.76 0 109.44  -164.94 0 154.76  -119.56 0 189.55  -66.72 0 211.41  -10.01 0 218.87  46.70 0 211.41  99.54 0 189.55  144.92 0 154.76  179.74 0 109.44  201.63 0 56.65  209.09 0 0" />
+    <ROUTE fromNode="ClockUranus" fromField="fraction_changed" toNode="OrbitUranus" toField="set_fraction" />
+    <ROUTE fromNode="OrbitUranus" fromField="value_changed" toNode="PlanetUranus" toField="translation" />
+
+    <!-- Neptune (1647.90 s) -->
+    <TimeSensor DEF="ClockNeptune" cycleInterval="1647.90" loop="true" />
+    <PositionInterpolator DEF="OrbitNeptune"
+      key="0 0.0412 0.0824 0.1237 0.1651 0.2066 0.2482 0.2900 0.3317 0.3737 0.4158 0.4578 0.5 0.5422 0.5842 0.6263 0.6683 0.7100 0.7518 0.7934 0.8349 0.8763 0.9176 0.9588 1"
+      keyValue="270.98 0 0  261.64 0 -70.93  234.26 0 -137.03  190.70 0 -193.79  133.94 0 -237.34  67.84 0 -264.72  -3.10 0 -274.06  -74.04 0 -264.72  -140.14 0 -237.34  -196.90 0 -193.79  -240.46 0 -137.03  -267.84 0 -70.93  -277.18 0 0  -267.84 0 70.93  -240.46 0 137.03  -196.90 0 193.79  -140.14 0 237.34  -74.04 0 264.72  -3.10 0 274.06  67.84 0 264.72  133.94 0 237.34  190.70 0 193.79  234.26 0 137.03  261.64 0 70.93  270.98 0 0" />
+    <ROUTE fromNode="ClockNeptune" fromField="fraction_changed" toNode="OrbitNeptune" toField="set_fraction" />
+    <ROUTE fromNode="OrbitNeptune" fromField="value_changed" toNode="PlanetNeptune" toField="translation" />
+  </Scene>
+</X3D>
