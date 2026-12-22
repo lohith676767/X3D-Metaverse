@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interchange" version="3.3">
+  <Scene>
+    <Background skyColor="0 0 0" />
+
+    <!--Animation basics-->
+    <TimeSensor DEF = "Clock" cycleInterval = "4" loop = "true"/>
+    <PositionInterpolator DEF = "orbit"
+    key = "0 0.25 0.5 0.75 1"
+    keyValue = "4 0 0   0 4 0  -4 0 0   0 -4 0  4 0 0"/>
+    <!--Sun initial object-->
+    <Shape DEF = "sun">
+       <Appearance>
+          <Material emissiveColor = "1 1 1"/>
+          <ImageTexture url = "sun.jpg"/>
+       </Appearance>
+       <Sphere/>
+    </Shape>
+
+    <!--earth-->
+    <Transform DEF = "earth" translation = "4 0 0" scale = "0.6 0.6 0.6">
+    <Shape >
+       <Appearance>
+          <Material diffuseColor = "1 1 1"/>
+          <ImageTexture url = "img.jpg"/>
+       </Appearance>
+       <Sphere/>
+    </Shape>
+    </Transform>
+    
+    <!-- Connect Clock -> Orbit -> EarthTransform -->
+    <ROUTE fromNode="Clock" fromField="fraction_changed" 
+           toNode="orbit" toField="set_fraction" />
+    <ROUTE fromNode="orbit" fromField="value_changed" 
+           toNode="earth" toField="translation" />
+  </Scene>
+</X3D>
