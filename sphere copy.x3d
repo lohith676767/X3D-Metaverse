@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interchange" version="3.3">
+  <Scene>
+    <Background skyColor="1 1 1" />
+
+    <!-- Main sphere -->
+    <Shape DEF = "oursphere">
+      <Sphere radius = "1.0"/>
+      <Appearance DEF = "ourcolor">
+        <Material diffuseColor = "0.1 0.2 0.3"/>
+      </Appearance>
+    </Shape>
+    <!--Reused-->
+    <Transform translation = "0 0 -2">
+       <Shape USE = "oursphere"/>
+    </Transform>
+    
+    <Transform translation = "0 0 2">
+       <Shape USE = "oursphere"/>
+    </Transform>
+    
+  </Scene>
+</X3D>

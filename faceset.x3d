@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interchange" version="3.3">
+  <Scene>
+    <Background skyColor="1 1 1" />
+    <Shape>
+       <Appearance>
+       <Material diffuseColor = " 0 0 0 "/>
+       </Appearance>
+       <IndexedFaceSet
+       coordIndex = "0 1 2 3 -1     4 5 6 7 -1    
+                     0 1 6 7 -1     4 5 2 3 -1">
+          <Coordinate point=" 0 0 0    1 0 0   1 1 0   0 1 0 
+                              0 0 1    1 0 1   1 1 1   0 1 1"/>
+       </IndexedFaceSet>
+    </Shape>
+  </Scene>
+</X3D>

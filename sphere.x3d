@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interchange" version="3.3">
+  <Scene>
+    <Background skyColor="1 1 1" />
+
+    <!-- Main Cylinder + Dome -->
+    <Transform rotation = "45">
+    <Shape>
+      <Cylinder radius="1.0" height="2.0" />
+      <Appearance DEF="PurpleMat">
+        <Material diffuseColor="0.3 0.3 1.0" />
+      </Appearance>
+    </Shape>
+
+    <Transform translation="0 1 0">
+      <Shape>
+        <Sphere radius="1.0" />
+        <Appearance USE="PurpleMat" />
+      </Shape>
+    </Transform>
+    <Transform translation = "0 -1 0">
+       <Shape>
+          <Sphere radius = "1.0"/>
+          <Appearance USE="PurpleMat"/>
+        </Shape>
+    </Transform>
+    </Transform>
+    <!-- End of Central object-->
+    <!-- Define the  floating sphere once  -->
+    <Transform translation="0 3 2" scale="0.3 0.3 0.3">
+      <Shape DEF="FloatingSphere">
+        <Sphere radius="1.0" />
+        <Appearance USE="PurpleMat" />
+      </Shape>
+    </Transform>
+    <!-- Reuse it  -->
+    <Transform translation="-2.5 2.2 1.0" scale="0.45 0.45 0.45">
+      <Shape USE="FloatingSphere" />
+    </Transform>
+
+    <Transform translation="2.8 1.5 -1.2" scale="0.2 0.2 0.2">
+      <Shape USE="FloatingSphere" />
+    </Transform>
+
+    <Transform translation="-1.4 -0.8 2.6" scale="0.35 0.35 0.35">
+      <Shape USE="FloatingSphere" />
+    </Transform>
+
+    <Transform translation="1.9 3.4 0.5" scale="0.15 0.15 0.15">
+      <Shape USE="FloatingSphere" />
+    </Transform>
+
+    <Transform translation="-3.0 0.4 -2.0" scale="0.5 0.5 0.5">
+      <Shape USE="FloatingSphere" />
+    </Transform>
+
+    <Transform translation="0.7 -1.5 -2.4" scale="0.25 0.25 0.25">
+      <Shape USE="FloatingSphere" />
+    </Transform>
+
+    <Transform translation="3.2 2.8 1.8" scale="0.4 0.4 0.4">
+      <Shape USE="FloatingSphere" />
+    </Transform>
+
+
+    <Transform translation=" 0 -1 0">
+    <!--The bottom 4 squares-->
+    <Group DEF="bottom4sqaure">
+    <Transform translation = "1 -1 0">
+    <Shape DEF = "boxobj">
+       <Box size = "1.5 0.5 1.5"/>
+       <Appearance USE = "PurpleMat"/>
+    </Shape>
+    </Transform>
+
+    <Transform translation = "0 -1 1">
+     <Shape USE = "boxobj"/>
+    </Transform>
+
+    <Transform translation = "-1 -1 0">
+     <Shape USE = "boxobj"/>
+    </Transform>
+
+    <Transform translation = "0 -1 -1">
+     <Shape USE = "boxobj"/>
+    </Transform>
+    </Group>
+    <!--Ending of bottom 4 sqaures-->
+    </Transform>
+    <!--using the group-->
+    <Transform translation = "0 -1.85 0" scale = "0.5 0.5 0.5"  rotation = "0 1 0 0.75">
+    <Group USE = "bottom4sqaure"/>
+    </Transform>
+    
+    <Group DEF = "5circle">
+    <!--using inline-->
+    <Transform translation = " 0 -5 0" rotation = "1 0 0 0" scale = "0.6 0.6 0.6">
+       <Inline DEF = "3circle" url = "sphere copy.x3d"/>
+       <Transform rotation = "0 1 0 1.5">
+       <Inline USE="3circle"/>
+       </Transform>
+    </Transform>
+    </Group>
+    <Transform rotation = " 0 1 0 0.75">
+    <Transform translation = " 0 -1 0" rotation = "1 0 0 0" scale = "0.6 0.6 0.6">
+       <Group USE="5circle"/>
+    </Transform>
+    </Transform>
+  </Scene>
+</X3D>
